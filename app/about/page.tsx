@@ -192,7 +192,7 @@ export default function AboutPage() {
             <div className="about-story-image-wrap relative">
               <div className="about-story-frame relative overflow-hidden rounded-sm">
                 <img
-                  src="/about_salon.png"
+                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM.jpeg"
                   alt="Life's A Beach luxury tanning salon interior"
                   className="about-story-img h-full w-full object-cover"
                 />
@@ -331,6 +331,85 @@ export default function AboutPage() {
                   <div className="flex-1" />
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── Section 4: Sanctuary Gallery ─── */}
+        <section className="about-page-section about-gallery-section relative overflow-hidden py-20">
+          <div className="about-section-glow about-section-glow-left pointer-events-none absolute" aria-hidden />
+          <div className="grain-overlay pointer-events-none absolute inset-0 z-[1]" aria-hidden />
+
+          <div className="relative z-10 mx-auto max-w-[1280px] px-6 md:px-12">
+            <div className="about-reveal mb-16 text-center">
+              <div className="flex items-center justify-center gap-4 mb-6">
+                <span className="about-section-index font-forum">04</span>
+                <div className="about-section-index-line" />
+                <span className="section-label mb-0">Our Space</span>
+              </div>
+              <h2 className="about-page-headline">
+                The Sanctuary
+                <br />
+                <em>In Visual Detail</em>
+              </h2>
+              <div className="about-ornament-divider flex items-center justify-center gap-4 max-w-[360px] mx-auto mb-6">
+                <div className="about-ornament-div-line flex-1" />
+                <span className="about-ornament-div-glyph font-forum">✦</span>
+                <div className="about-ornament-div-line flex-1" />
+              </div>
+            </div>
+
+            {/* Asymmetrical Grid Gallery */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Card 1: Large Featured */}
+              <div className="about-reveal lg:col-span-2 lg:row-span-2 relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[16/10] lg:aspect-auto lg:h-full min-h-[300px]">
+                <img 
+                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (2).jpeg" 
+                  alt="Sanctuary Feature Detail" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
+              </div>
+
+              {/* Card 2 */}
+              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
+                <img 
+                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (1).jpeg" 
+                  alt="Sanctuary Detail 1" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
+              </div>
+
+              {/* Card 3 */}
+              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
+                <img 
+                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (2).jpeg" 
+                  alt="Sanctuary Detail 2" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
+              </div>
+
+              {/* Card 4 */}
+              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
+                <img 
+                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM.jpeg" 
+                  alt="Sanctuary Detail 3" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
+              </div>
+
+              {/* Card 5 */}
+              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
+                <img 
+                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (1).jpeg" 
+                  alt="Sanctuary Detail 4" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
+              </div>
             </div>
           </div>
         </section>
