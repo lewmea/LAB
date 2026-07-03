@@ -61,7 +61,7 @@ function InnerFooter() {
             {[
               { name: "Instagram", href: "https://www.instagram.com/lifes.abeachtanning?igsh=d2ZsbGVja2tjcXM0" },
               { name: "TikTok", href: "#" },
-              { name: "Facebook", href: "#" },
+              { name: "Facebook", href: "https://www.facebook.com/share/1EF7kgejKL/?mibextid=wwXIfr" },
             ].map((s) => (
               <a
                 key={s.name}

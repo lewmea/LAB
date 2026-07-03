@@ -172,7 +172,7 @@ export default function LuxurySections() {
               <div className="mt-8 flex gap-8">
                 {[
                   { name: "Instagram", href: "https://www.instagram.com/lifes.abeachtanning?igsh=d2ZsbGVja2tjcXM0" },
-                  { name: "Facebook", href: "#" },
+                  { name: "Facebook", href: "https://www.facebook.com/share/1EF7kgejKL/?mibextid=wwXIfr" },
                   { name: "TikTok", href: "#" },
                 ].map((s) => (
                   <a
