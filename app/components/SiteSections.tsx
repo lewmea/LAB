@@ -45,7 +45,7 @@ function AboutSection() {
             <div className="about-frame-accent" aria-hidden />
             <div className="about-frame-inner relative overflow-hidden">
               <img
-                src="/about_salon.png"
+                src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (2).jpeg"
                 alt="Life's A Beach luxury tanning salon interior"
                 className="about-img h-full w-full object-cover about-img-noBg"
               />

@@ -119,7 +119,7 @@ interface CinematicTheaterProps {
   setActiveIndex: (idx: number) => void;
   isPlaying: boolean;
   setIsPlaying: (playing: boolean) => void;
-  videoRef: React.RefObject<HTMLVideoElement | null>;
+  videoRef: React.RefObject<HTMLVideoElement>;
 }
 
 function CinematicTheater({ activeIndex, setActiveIndex, isPlaying, setIsPlaying, videoRef }: CinematicTheaterProps) {

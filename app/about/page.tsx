@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import InnerPageLayout from "../components/InnerPageLayout";
@@ -42,6 +42,152 @@ const MILESTONES = [
   { year: "2028", event: "Opening new coastal sanctuaries to spread the timeless, premium resort-style tanning experience." },
   { year: "2029", event: "Redefining the future of wellness and tanning luxury with ageless organic innovations and global standards." },
 ];
+
+const GALLERY_SLIDES = [
+  {
+    title: "The Entrance Lobby",
+    index: "01",
+    desc: "Our lobby welcomes you with soft ambient lighting, custom marble finishes, and a curated sensory experience designed to instantly transition you into a state of relaxation.",
+    image: "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (2).jpeg",
+  },
+  {
+    title: "Artisanal Espresso Bar",
+    index: "02",
+    desc: "Complimentary to your visit, our private lounge features a fully stocked organic coffee bar offering custom roasts and refreshments to enjoy before or after your tanning ritual.",
+    image: "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (1).jpeg",
+  },
+  {
+    title: "Elite Product Display",
+    index: "03",
+    desc: "Dermatologist-tested accelerator creams, natural sea-salt sprays, and organic bronze protectants arranged beautifully for customized skin curation.",
+    image: "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (2).jpeg",
+  },
+  {
+    title: "Sanctuary Corridor",
+    index: "04",
+    desc: "Individually controlled climate chambers, private entries, and sound-insulated suites leading you to your private tanning sanctuary.",
+    image: "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM.jpeg",
+  },
+  {
+    title: "Luxury Suite Curation",
+    index: "05",
+    desc: "Premium megasun sunbeds and vertical stand-up cabins equipped with high-pressure UV glass and collagen boosters.",
+    image: "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (1).jpeg",
+  },
+];
+
+const FADE_IN_KEYFRAMES = `
+  @keyframes galleryFadeIn {
+    from { opacity: 0; transform: scale(1.015); filter: blur(4px); }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+  }
+  .animate-gallery-fade {
+    animation: galleryFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+`;
+
+function SanctuaryGallery() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const currentSlide = GALLERY_SLIDES[activeIdx];
+
+  const handleNext = () => {
+    setActiveIdx((prev) => (prev + 1) % GALLERY_SLIDES.length);
+  };
+
+  const handlePrev = () => {
+    setActiveIdx((prev) => (prev - 1 + GALLERY_SLIDES.length) % GALLERY_SLIDES.length);
+  };
+
+  return (
+    <div className="relative w-full z-10">
+      <style dangerouslySetInnerHTML={{ __html: FADE_IN_KEYFRAMES }} />
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.10fr] gap-12 lg:gap-20 items-center min-h-[460px] text-left">
+        {/* Left: Interactive Copy / Details */}
+        <div className="space-y-6 order-2 lg:order-1 flex flex-col justify-center h-full">
+          <div className="flex items-center gap-4">
+            <span className="font-forum text-lg text-[#b48b78]">{currentSlide.index}</span>
+            <div className="w-12 h-[1px] bg-[#b48b78]" />
+            <span className="font-sans text-[7px] tracking-[0.25em] text-[#b48b78] uppercase font-sans-premium">
+              Slide {activeIdx + 1} of {GALLERY_SLIDES.length}
+            </span>
+          </div>
+
+          <h3 className="font-display text-3xl md:text-4xl text-[#3d2b1f] tracking-wide min-h-[48px] flex items-center">
+            {currentSlide.title}
+          </h3>
+
+          <div className="about-ornament-divider flex items-center gap-4 opacity-50">
+            <div className="about-ornament-div-line flex-1" />
+            <span className="about-ornament-div-glyph font-forum">✦</span>
+            <div className="about-ornament-div-line flex-1" />
+          </div>
+
+          <p className="font-cormorant text-[1.12rem] leading-relaxed text-[#5c4538]/95 italic min-h-[96px]">
+            {currentSlide.desc}
+          </p>
+
+          {/* Navigation Controls */}
+          <div className="flex items-center gap-6 pt-4">
+            <button 
+              onClick={handlePrev}
+              className="flex items-center justify-center w-12 h-12 rounded-full border border-[#b48b78]/40 text-[#b48b78] hover:bg-[#b48b78] hover:text-white hover:border-[#b48b78] transition-all duration-300 cursor-pointer"
+              aria-label="Previous slide"
+            >
+              <svg className="w-4 h-4 fill-current rotate-180" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" fill="none" />
+              </svg>
+            </button>
+
+            <button 
+              onClick={handleNext}
+              className="flex items-center justify-center w-12 h-12 rounded-full border border-[#b48b78]/40 text-[#b48b78] hover:bg-[#b48b78] hover:text-white hover:border-[#b48b78] transition-all duration-300 cursor-pointer"
+              aria-label="Next slide"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" fill="none" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Right: Immersive Image Frame */}
+        <div className="order-1 lg:order-2">
+          <div className="about-story-image-wrap relative">
+            <div className="about-story-frame relative overflow-hidden rounded-sm aspect-[16/11] shadow-2xl bg-[#19120e] border border-[#b48b78]/20 w-full">
+              <img
+                key={currentSlide.image} // Resets key for crossfade animation
+                src={currentSlide.image}
+                alt={currentSlide.title}
+                className="w-full h-full object-cover animate-gallery-fade transition-transform duration-700 hover:scale-102"
+              />
+              <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
+            </div>
+
+            {/* Micro thumbnail strip overlay */}
+            <div className="absolute -bottom-6 -left-6 md:-left-8 flex gap-2.5 bg-[#faf6f0]/95 backdrop-blur-md p-2.5 border border-[#b48b78]/20 rounded-sm shadow-lg z-10">
+              {GALLERY_SLIDES.map((item, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`w-12 h-9 rounded-sm overflow-hidden border cursor-pointer transition-all duration-300 ${
+                      isActive 
+                        ? "border-[#b48b78] scale-105" 
+                        : "border-transparent opacity-40 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={item.image} alt="" className="w-full h-full object-cover" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function AboutPage() {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -192,7 +338,7 @@ export default function AboutPage() {
             <div className="about-story-image-wrap relative">
               <div className="about-story-frame relative overflow-hidden rounded-sm">
                 <img
-                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM.jpeg"
+                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (2).jpeg"
                   alt="Life's A Beach luxury tanning salon interior"
                   className="about-story-img h-full w-full object-cover"
                 />
@@ -359,58 +505,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* Asymmetrical Grid Gallery */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Card 1: Large Featured */}
-              <div className="about-reveal lg:col-span-2 lg:row-span-2 relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[16/10] lg:aspect-auto lg:h-full min-h-[300px]">
-                <img 
-                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (2).jpeg" 
-                  alt="Sanctuary Feature Detail" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
-              </div>
-
-              {/* Card 2 */}
-              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
-                <img 
-                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (1).jpeg" 
-                  alt="Sanctuary Detail 1" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
-              </div>
-
-              {/* Card 3 */}
-              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
-                <img 
-                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (2).jpeg" 
-                  alt="Sanctuary Detail 2" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
-              </div>
-
-              {/* Card 4 */}
-              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
-                <img 
-                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM.jpeg" 
-                  alt="Sanctuary Detail 3" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
-              </div>
-
-              {/* Card 5 */}
-              <div className="about-reveal relative overflow-hidden rounded-sm border border-[#b48b78]/15 bg-[#faf6f0]/30 backdrop-blur-md shadow-sm group aspect-[1.5]">
-                <img 
-                  src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (1).jpeg" 
-                  alt="Sanctuary Detail 4" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
-              </div>
-            </div>
+            <SanctuaryGallery />
           </div>
         </section>
 
