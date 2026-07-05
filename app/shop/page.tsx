@@ -10,6 +10,7 @@ import Link from "next/link";
 import TestimonialSection from "../components/TestimonialSection";
 import InnerPageCta from "../components/InnerPageCta";
 import PerfectTanSection from "../components/PerfectTanSection";
+import { getLenis } from "../lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -173,6 +174,21 @@ export default function ShopPage() {
   }, []);
 
   useEffect(() => {
+    const lenis = getLenis();
+    if (activeProduct) {
+      document.body.classList.add("overflow-hidden");
+      lenis?.stop();
+    } else {
+      document.body.classList.remove("overflow-hidden");
+      lenis?.start();
+    }
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+      lenis?.start();
+    };
+  }, [activeProduct]);
+
+  useEffect(() => {
     const el = contentRef.current;
     if (!el) return;
 
@@ -216,7 +232,7 @@ export default function ShopPage() {
     <InnerPageLayout>
       <InnerPageBanner
         title="The Shop"
-        subtitle="Ageless skincare and high-performance bronzers, hand-selected to elevate your golden complexion."
+        subtitle="Ageless skincare and high-performance bronzers, hand-selected to elevate your golden complexion. (Available in-store only until further notice)"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "The Shop" },
@@ -251,6 +267,9 @@ export default function ShopPage() {
                 <span className="about-ornament-div-glyph font-forum">✦</span>
                 <div className="about-ornament-div-line flex-1" />
               </div>
+              <p className="font-cormorant text-[#5c4538]/70 italic text-[14px] md:text-[16px] tracking-wide mb-2 max-w-[420px] mx-auto border border-[#b48b78]/25 rounded-md px-6 py-3.5 bg-[#fcf9f6]/40 backdrop-blur-sm select-none">
+                ✦ All products are available in-store only until further notice.
+              </p>
             </div>
 
             {/* Grid */}
@@ -308,19 +327,21 @@ export default function ShopPage() {
         {/* ─── Product Modal (Pure CSS/React overlay with exit animations) ─── */}
         {activeProduct && (
           <div
-            className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#19120e]/80 backdrop-blur-md px-6 py-10 transition-all duration-500 ease-in-out cursor-pointer ${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+            data-lenis-prevent
+            className={`fixed inset-0 z-[100] overflow-y-auto flex items-start md:items-center justify-center bg-[#19120e]/80 backdrop-blur-md px-4 py-8 md:px-6 md:py-10 transition-all duration-500 ease-in-out cursor-pointer ${isModalOpen ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
             onClick={closeModal}
           >
             <div
-              className={`relative w-full max-w-[780px] bg-white border border-[#b48b78]/25 rounded-lg p-10 md:p-14 shadow-2xl flex flex-col md:flex-row gap-10 md:gap-14 items-center cursor-default transition-all duration-500 ${isModalOpen ? "scale-100 rotate-0 opacity-100 blur-0" : "scale-[0.85] -rotate-1 opacity-0 blur-[4px]"
+              className={`relative w-full max-w-[780px] my-auto bg-white border border-[#b48b78]/25 rounded-lg p-8 md:p-14 shadow-2xl flex flex-col md:flex-row gap-8 md:gap-14 items-center cursor-default transition-all duration-500 ${isModalOpen ? "scale-100 rotate-0 opacity-100 blur-0" : "scale-[0.85] -rotate-1 opacity-0 blur-[4px]"
                 }`}
               style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
               onClick={(e) => e.stopPropagation()} // Stop propagation to prevent closing when clicking on card details
             >
               <button
                 onClick={closeModal}
-                className="absolute top-6 right-6 font-forum text-[9px] tracking-widest text-[#3d2b1f] hover:text-[#b48b78] transition-colors"
+                className="absolute top-4 right-4 md:top-6 md:right-6 font-forum text-[10px] tracking-widest text-[#3d2b1f] hover:text-[#b48b78] transition-colors p-2 z-20"
+                aria-label="Close modal"
               >
                 CLOSE [✕]
               </button>
@@ -387,8 +408,6 @@ export default function ShopPage() {
         <InnerPageCta
           title={<>Hand-Crafted Serums<br /><em>For Gold Protection</em></>}
           subtitle="All formulations are dermatologist tested, organic, and exclusive to our beachfront boutique."
-          buttonText="VISIT THE BOUTIQUE"
-          buttonHref="/contact"
         />
       </div>
     </InnerPageLayout>

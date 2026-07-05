@@ -231,7 +231,6 @@ function ContactSection() {
               {[
                 { name: "Instagram", href: "https://www.instagram.com/lifes.abeachtanning?igsh=d2ZsbGVja2tjcXM0" },
                 { name: "Facebook", href: "https://www.facebook.com/share/1EF7kgejKL/?mibextid=wwXIfr" },
-                { name: "TikTok", href: "#" },
               ].map((s) => (
                 <a
                   key={s.name}
@@ -464,7 +463,6 @@ function SiteFooter() {
           <div className="footer-socials mt-8 flex items-center justify-center gap-8">
             {[
               { name: "Instagram", href: "https://www.instagram.com/lifes.abeachtanning?igsh=d2ZsbGVja2tjcXM0" },
-              { name: "TikTok", href: "#" },
               { name: "Facebook", href: "https://www.facebook.com/share/1EF7kgejKL/?mibextid=wwXIfr" },
             ].map((s) => (
               <a
@@ -511,9 +509,14 @@ function SiteFooter() {
           <p className="font-sans-premium text-[6.5px] tracking-[0.4em] text-[#FCF9F6]/28">
             © 2026 LIFE&apos;S A BEACH — ALL RIGHTS RESERVED
           </p>
-          <p className="font-sans-premium text-[6.5px] tracking-[0.3em] text-[#FCF9F6]/20">
-            PRIVACY — TERMS
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="font-sans-premium text-[6.5px] tracking-[0.3em] text-[#FCF9F6]/20">
+              PRIVACY — TERMS
+            </p>
+            <span className="font-sans-premium text-[6.5px] tracking-[0.1em] text-[#FCF9F6]/10 select-none">
+              LM
+            </span>
+          </div>
         </div>
       </div>
     </footer>

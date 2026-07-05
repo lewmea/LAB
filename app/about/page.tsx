@@ -59,7 +59,7 @@ const GALLERY_SLIDES = [
   {
     title: "Elite Product Display",
     index: "03",
-    desc: "Dermatologist-tested accelerator creams, natural sea-salt sprays, and organic bronze protectants arranged beautifully for customized skin curation.",
+    desc: "Dermatologist-tested accelerator creams, natural sea-salt sprays, and organic bronze protectants arranged beautifully for customised skin curation.",
     image: "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (2).jpeg",
   },
   {

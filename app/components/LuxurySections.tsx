@@ -173,7 +173,6 @@ export default function LuxurySections() {
                 {[
                   { name: "Instagram", href: "https://www.instagram.com/lifes.abeachtanning?igsh=d2ZsbGVja2tjcXM0" },
                   { name: "Facebook", href: "https://www.facebook.com/share/1EF7kgejKL/?mibextid=wwXIfr" },
-                  { name: "TikTok", href: "#" },
                 ].map((s) => (
                   <a
                     key={s.name}
@@ -208,9 +207,14 @@ export default function LuxurySections() {
             <p className="font-sans-premium text-[7px] text-[#FCF9F6]/35">
               © 2026 LIFE&apos;S A BEACH. ALL RIGHTS RESERVED.
             </p>
-            <p className="font-sans-premium text-[7px] tracking-[0.2em] text-[#FCF9F6]/35">
-              PRIVACY — TERMS
-            </p>
+            <div className="flex items-center gap-4">
+              <p className="font-sans-premium text-[7px] tracking-[0.2em] text-[#FCF9F6]/35">
+                PRIVACY — TERMS
+              </p>
+              <span className="font-sans-premium text-[7px] tracking-[0.1em] text-[#FCF9F6]/10 select-none">
+                LM
+              </span>
+            </div>
           </div>
         </div>
       </footer>

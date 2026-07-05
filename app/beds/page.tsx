@@ -56,6 +56,7 @@ const BEDS = [
     desc: "Step into the Seychelles suite to experience the Luxura V8 standup booth. Equipped with high-performance tanning tubes and advanced vertical ventilation for a perfect, even glow.",
     specs: ["360° Zero-Pressure Tanning", "V8 Body-Cooling System", "Premium Sound Acoustics", "Intelligent Touch Control"],
     image: "/seychelles_8000.png?v=5",
+    comingSoon: true,
   },
   {
     suite: "Room 5 - Thailand",
@@ -399,11 +400,26 @@ export default function BedsPage() {
                     ? "lg:left-0 bed-mask-left"
                     : "lg:right-0 bed-mask-right"
                   }`}>
-                  <img
-                    src={bed.image}
-                    alt={bed.name}
-                    className="w-full h-[360px] lg:h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
+                  {'comingSoon' in bed && bed.comingSoon ? (
+                    <div className="w-full h-[360px] lg:h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#1c140f] via-[#2d1f18] to-[#150d0a] text-center p-8 border border-[#b48b78]/20 select-none relative">
+                      {/* Subtle ambient light glow inside */}
+                      <div className="absolute w-[200px] h-[200px] rounded-full bg-[#b48b78]/10 blur-3xl animate-pulse pointer-events-none" />
+                      
+                      <span className="font-forum text-[#b48b78] text-[32px] sm:text-[38px] md:text-[44px] uppercase tracking-[0.25em] mb-4 relative z-10 animate-pulse text-center">
+                        Coming Soon
+                      </span>
+                      <div className="w-20 h-[1px] bg-[#b48b78]/40 mb-5 relative z-10" />
+                      <p className="font-cormorant text-[#faf6f0]/75 italic text-[16px] md:text-[18px] leading-relaxed max-w-[340px] relative z-10">
+                        We are preparing this sanctuary to deliver an unparalleled experience.
+                      </p>
+                    </div>
+                  ) : (
+                    <img
+                      src={bed.image}
+                      alt={bed.name}
+                      className="w-full h-[360px] lg:h-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                  )}
                   <div className={`absolute top-6 font-forum text-[9px] tracking-widest text-white border border-white/30 px-4 py-1.5 rounded-full bg-[#19120e]/60 backdrop-blur-md z-10 shadow-sm ${idx % 2 === 0 ? "left-6" : "right-6"
                     }`}>
                     {bed.suite}
@@ -579,7 +595,7 @@ export default function BedsPage() {
         {/* ─── Luxury Booking CTA ─── */}
         <InnerPageCta
           title={<>Select Your Ideal<br /><em>Suntan Suite Today</em></>}
-          subtitle="Our team is on standby to help customize your individual tanning schedule."
+          subtitle="Our team is on standby to help customise your individual tanning schedule."
           buttonText="RESERVE A SUITE"
           buttonHref="https://book.activesaloncloud.com/lifesabeach/login?returnUrl=%2Flifesabeach"
         />

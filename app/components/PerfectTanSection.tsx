@@ -257,14 +257,15 @@ export default function PerfectTanSection() {
         {/* ── Bottom Pedestal Display & Benefits Row ── */}
         <div className="tan-bottom-row grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-          {/* Left: Product Showcase Pedestal (Borderless) */}
+          {/* Left: Product Showcase Image Card */}
           <div className="tan-bottom-left lg:col-span-6 flex items-center justify-center relative group p-0">
-            <div className="relative w-full max-w-[480px] transform hover:scale-[1.03] transition-transform duration-700">
+            <div className="relative w-full max-w-[480px] aspect-[4/3] rounded-2xl overflow-hidden border border-[#b48b78]/20 shadow-2xl bg-[#faf6f0]">
               <img
-                src="/tanning_products_mockup.png"
+                src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (2).jpeg"
                 alt="Life's a Beach Premium Tanning Products Showcase"
-                className="w-full h-auto object-contain drop-shadow-[0_25px_50px_rgba(42,31,24,0.15)]"
+                className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105"
               />
+              <div className="about-story-img-shine absolute inset-0 pointer-events-none" />
             </div>
           </div>
 

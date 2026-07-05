@@ -14,7 +14,6 @@ interface HomeHeroProps {
 const SOCIAL = [
   { label: "Instagram", href: "https://www.instagram.com/lifes.abeachtanning?igsh=d2ZsbGVja2tjcXM0" },
   { label: "Facebook", href: "https://www.facebook.com/share/1EF7kgejKL/?mibextid=wwXIfr" },
-  { label: "TikTok", href: "#" },
 ];
 
 export default function HomeHero({ visible }: HomeHeroProps) {

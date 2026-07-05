@@ -5,8 +5,8 @@ import Link from "next/link";
 interface InnerPageCtaProps {
   title: React.ReactNode;
   subtitle: string;
-  buttonText: string;
-  buttonHref: string;
+  buttonText?: string;
+  buttonHref?: string;
 }
 
 export default function InnerPageCta({ title, subtitle, buttonText, buttonHref }: InnerPageCtaProps) {
@@ -70,14 +70,16 @@ export default function InnerPageCta({ title, subtitle, buttonText, buttonHref }
           <p className="about-cta-body font-cormorant">
             {subtitle}
           </p>
-          {buttonHref.startsWith("http") ? (
-            <a href={buttonHref} target="_blank" rel="noopener noreferrer" className="btn-luxury inline-block mt-10 px-14 py-5 text-[8px]">
-              {buttonText}
-            </a>
-          ) : (
-            <Link href={buttonHref} className="btn-luxury inline-block mt-10 px-14 py-5 text-[8px]">
-              {buttonText}
-            </Link>
+          {buttonText && buttonHref && (
+            buttonHref.startsWith("http") ? (
+              <a href={buttonHref} target="_blank" rel="noopener noreferrer" className="btn-luxury inline-block mt-10 px-14 py-5 text-[8px]">
+                {buttonText}
+              </a>
+            ) : (
+              <Link href={buttonHref} className="btn-luxury inline-block mt-10 px-14 py-5 text-[8px]">
+                {buttonText}
+              </Link>
+            )
           )}
         </div>
       </div>

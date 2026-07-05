@@ -498,7 +498,7 @@ export default function GoalPage() {
                 <div className="bg-white p-4 pb-10 shadow-[0_15px_35px_rgba(42,31,24,0.1)] border border-[#b48b78]/15 rotate-[-3deg] hover:rotate-0 transition-transform duration-500 max-w-[230px] w-full">
                   <div className="aspect-square bg-[#faf6f0] overflow-hidden border border-[#b48b78]/10 mb-4">
                     <img
-                      src="/maldives_k9sl.png"
+                      src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM.jpeg"
                       alt="Sunset Beach"
                       className="w-full h-full object-cover grayscale-[20%] sepia-[15%]"
                     />
@@ -530,14 +530,19 @@ export default function GoalPage() {
                 {/* Hanging Mini Polaroids Mockup */}
                 <div className="relative flex justify-center items-center gap-2 mt-6">
                   <div className="absolute top-4 left-0 right-0 h-[1.5px] bg-[#b48b78]/25" />
-                  {[1, 2, 3, 4].map((i) => (
+                  {[
+                    "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (1).jpeg",
+                    "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.13 PM (2).jpeg",
+                    "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (1).jpeg",
+                    "/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (2).jpeg"
+                  ].map((imgSrc, i) => (
                     <div
                       key={i}
                       className={`w-12 h-16 bg-white p-1 pb-4 shadow-md border border-black/5 flex-shrink-0 transition-transform duration-300 ${i % 2 === 0 ? "rotate-[5deg]" : "rotate-[-5deg]"
                         } hover:rotate-0 hover:scale-105`}
                     >
                       <div className="w-10 h-10 bg-[#f7f3ed] overflow-hidden">
-                        <img src="/about_salon.png" alt="" className="w-full h-full object-cover grayscale opacity-80" />
+                        <img src={imgSrc} alt="" className="w-full h-full object-cover grayscale opacity-80" />
                       </div>
                     </div>
                   ))}
@@ -723,11 +728,11 @@ export default function GoalPage() {
 
               </div>
 
-              {/* Right Column: Arched Mirror Image displaying lounge_mirror_coffee.png */}
+              {/* Right Column: Arched Mirror Image displaying a shop coffee lounge image */}
               <div className="lg:col-span-5 flex justify-center relative">
                 <div className="relative w-full max-w-[340px] border-[3px] border-[#b48b78]/25 rounded-t-full overflow-hidden aspect-[3/4.2] shadow-2xl bg-[#f5ede4]">
                   <img
-                    src="/lounge_mirror_coffee.png"
+                    src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (1).jpeg"
                     alt="Life's a Beach Coffee Lounge Reflection"
                     className="w-full h-full object-cover transition-transform duration-[2s] hover:scale-105"
                   />
@@ -770,11 +775,11 @@ export default function GoalPage() {
             {/* Travel Passport Split */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-              {/* Left Column: Suitcase and hat display using travel_suitcase_mockup.png */}
+              {/* Left Column: Suitcase and hat display using shop images */}
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative w-full max-w-[360px] rounded-lg overflow-hidden border border-[#b48b78]/20 bg-white shadow-xl">
                   <img
-                    src="/travel_suitcase_mockup.png"
+                    src="/lifeisabeach-new-assets/shop-other-images/WhatsApp Image 2026-07-02 at 12.52.14 PM (2).jpeg"
                     alt="Luxury Travel Suitcase Tanning Passport Mockup"
                     className="w-full h-auto object-contain"
                   />
@@ -1065,7 +1070,7 @@ export default function GoalPage() {
         {/* ─── Luxury CTA Booking ─── */}
         <InnerPageCta
           title={<>Embark on Your<br /><em>Tanning Odyssey</em></>}
-          subtitle="All destination suites are dermatologist-approved and optimized for your skin type."
+          subtitle="All destination suites are dermatologist-approved and optimised for your skin type."
           buttonText="START YOUR PASSPORT JOURNEY"
           buttonHref="https://book.activesaloncloud.com/lifesabeach/login?returnUrl=%2Flifesabeach"
         />
