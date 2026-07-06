@@ -150,8 +150,37 @@ function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.name || !form.email || !form.suite || !form.date) {
+      alert("Please fill in all required fields.");
+      return;
+    }
     setStatus("submitting");
-    setTimeout(() => setStatus("success"), 1800);
+
+    fetch("/api/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        formType: "reservation",
+        name: form.name,
+        email: form.email,
+        suite: form.suite,
+        date: form.date,
+        notes: form.notes,
+      }),
+    })
+      .then((res) => {
+        if (res.ok) {
+          setStatus("success");
+        } else {
+          setStatus("idle");
+          alert("Submission failed. Please try again.");
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+        setStatus("idle");
+        alert("An error occurred. Please try again.");
+      });
   };
 
   return (

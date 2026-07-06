@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function ContactPage() {
   const contentRef = useRef<HTMLDivElement>(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -43,7 +44,33 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !message) return;
-    setFormSubmitted(true);
+    
+    setIsSubmitting(true);
+
+    fetch("/api/send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        formType: "contact",
+        name,
+        email,
+        message,
+      }),
+    })
+      .then((res) => {
+        if (res.ok) {
+          setFormSubmitted(true);
+        } else {
+          alert("Submission failed. Please try again.");
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+        alert("An error occurred. Please try again.");
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   };
 
   return (
@@ -127,8 +154,12 @@ export default function ContactPage() {
                   </div>
 
                   <div className="pt-4">
-                    <button type="submit" className="btn-luxury w-full py-4 text-[8px]">
-                      SEND MESSAGE
+                    <button 
+                      type="submit" 
+                      disabled={isSubmitting} 
+                      className="btn-luxury w-full py-4 text-[8px]"
+                    >
+                      {isSubmitting ? "SENDING..." : "SEND MESSAGE"}
                     </button>
                   </div>
                 </form>

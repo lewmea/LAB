@@ -948,6 +948,7 @@ export default function GoalPage() {
                         </tr>
                       ))}
                     </tbody>
+                    
                   </table>
                 </div>
               </div>
