@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import TestimonialSection from "./TestimonialSection";
 
 /* ─── About Us Section ─── */
@@ -539,9 +540,13 @@ function SiteFooter() {
             © 2026 LIFE&apos;S A BEACH — ALL RIGHTS RESERVED
           </p>
           <div className="flex items-center gap-4">
-            <p className="font-sans-premium text-[6.5px] tracking-[0.3em] text-[#FCF9F6]/20">
-              PRIVACY — TERMS
-            </p>
+            <div className="flex items-center gap-3 font-sans-premium text-[6.5px] tracking-[0.3em] text-[#FCF9F6]/20">
+              <span>PRIVACY</span>
+              <span>—</span>
+              <Link href="/terms" className="hover:text-[#b48b78] transition-colors">
+                TERMS & CONDITIONS
+              </Link>
+            </div>
             <span className="font-sans-premium text-[6.5px] tracking-[0.1em] text-[#FCF9F6]/10 select-none">
               LM
             </span>
