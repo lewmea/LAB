@@ -96,8 +96,8 @@ export default function LocationPage() {
                     <span className="text-[#b48b78] font-forum text-[10px] mt-1">✦</span>
                     <div>
                       <span className="font-sans-premium text-[6px] tracking-widest text-[#b48b78] block">EMAIL</span>
-                      <a href="mailto:Jenna.baillie@lifesabeachtanning.co.uk" className="text-[14px] tracking-wide text-[#3d2b1f]/90 font-medium hover:text-[#b48b78] transition-colors block font-sans-readable break-all">
-                        Jenna.baillie@lifesabeachtanning.co.uk
+                      <a href="mailto:info@lifesabeachtanning.co.uk" className="text-[14px] tracking-wide text-[#3d2b1f]/90 font-medium hover:text-[#b48b78] transition-colors block font-sans-readable break-all">
+                        info@lifesabeachtanning.co.uk
                       </a>
                     </div>
                   </div>

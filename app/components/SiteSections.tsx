@@ -239,8 +239,8 @@ function ContactSection() {
               <div className="contact-info-icon">✉</div>
               <div className="min-w-0 flex-1">
                 <span className="contact-info-label font-forum">Email</span>
-                <a href="mailto:Jenna.baillie@lifesabeachtanning.co.uk" className="contact-info-text contact-info-link font-sans-readable text-[14px] break-all block">
-                  Jenna.baillie@lifesabeachtanning.co.uk
+                <a href="mailto:info@lifesabeachtanning.co.uk" className="contact-info-text contact-info-link font-sans-readable text-[14px] break-all block">
+                  info@lifesabeachtanning.co.uk
                 </a>
               </div>
             </div>
@@ -529,7 +529,7 @@ function SiteFooter() {
             <span className="footer-info-label font-forum">Contact</span>
             <p className="footer-info-text font-sans-readable text-[13px] mt-3">
               <a href="tel:07908046370" className="hover:text-[#b48b78] transition-colors block mb-1">07908046370</a>
-              <a href="mailto:Jenna.baillie@lifesabeachtanning.co.uk" className="hover:text-[#b48b78] transition-colors block break-all">Jenna.baillie@lifesabeachtanning.co.uk</a>
+              <a href="mailto:info@lifesabeachtanning.co.uk" className="hover:text-[#b48b78] transition-colors block break-all">info@lifesabeachtanning.co.uk</a>
             </p>
           </div>
         </div>

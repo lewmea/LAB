@@ -20,13 +20,6 @@ const TEAM = [
     certifications: ["Managing Director", "Certified UV Advisor", "Luxury Hospitality Specialist"],
     image: "/team_scott.jpg",
   },
-  {
-    name: "Jenna Baillie",
-    role: "Manager",
-    bio: "Jenna coordinates daily sanctuary operations, ensuring an immaculate guest journey from reservation to custom bronzing care. Her attention to detail defines our luxury standards.",
-    certifications: ["Operations Manager", "SmartTanning Consultant", "Guest Relations Specialist"],
-    image: "/team_jenna.jpg",
-  },
 ];
 
 const MILESTONES = [
@@ -168,7 +161,7 @@ export default function TeamPage() {
             </div>
 
             {/* Team Grid — Luxury Editorial Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 max-w-[960px] mx-auto">
+            <div className="grid grid-cols-1 gap-10 max-w-[540px] mx-auto">
               {TEAM.map((member) => (
                 <div key={member.name} className="team-card team-member-card group">
                   {/* Gold accent line */}

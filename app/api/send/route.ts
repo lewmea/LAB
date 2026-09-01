@@ -6,7 +6,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { formType, name, email, message, suite, date, notes } = body;
 
-    const smtpUser = process.env.IONOS_SMTP_USER || "Jenna.baillie@lifesabeachtanning.co.uk";
+    const smtpUser = process.env.IONOS_SMTP_USER || "info@lifesabeachtanning.co.uk";
     const smtpPassword = process.env.IONOS_SMTP_PASSWORD;
 
     if (!smtpPassword) {
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
 
     const mailOptions = {
       from: `"Life's a Beach Tanning" <${smtpUser}>`,
-      to: "Jenna.baillie@lifesabeachtanning.co.uk",
+      to: process.env.NOTIFICATION_EMAIL || process.env.IONOS_SMTP_USER || "info@lifesabeachtanning.co.uk",
       replyTo: email,
       subject: subject,
       html: htmlContent,

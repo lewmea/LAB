@@ -77,7 +77,7 @@ export default function ContactPage() {
     <InnerPageLayout>
       <InnerPageBanner
         title="Contact Us"
-        subtitle="Reach out to Jenna Baillie or find our beachfront sanctuary location details."
+        subtitle="Reach out to our team or find our beachfront sanctuary location details."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Contact Us" },
@@ -103,7 +103,7 @@ export default function ContactPage() {
               <h2 className="about-page-headline mb-8">
                 Get in Touch
                 <br />
-                <em>With Jenna</em>
+                <em>With Us</em>
               </h2>
 
               {!formSubmitted ? (
@@ -216,8 +216,8 @@ export default function ContactPage() {
                     <span className="text-[#b48b78] font-forum text-[10px] mt-1">✦</span>
                     <div>
                       <span className="font-sans-premium text-[6px] tracking-widest text-[#b48b78] block">EMAIL</span>
-                      <a href="mailto:Jenna.baillie@lifesabeachtanning.co.uk" className="text-[14px] tracking-wide text-[#3d2b1f]/90 font-medium hover:text-[#b48b78] transition-colors block font-sans-readable break-all">
-                        Jenna.baillie@lifesabeachtanning.co.uk
+                      <a href="mailto:info@lifesabeachtanning.co.uk" className="text-[14px] tracking-wide text-[#3d2b1f]/90 font-medium hover:text-[#b48b78] transition-colors block font-sans-readable break-all">
+                        info@lifesabeachtanning.co.uk
                       </a>
                     </div>
                   </div>
